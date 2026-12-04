@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#f7f7f8">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <title>Котик-помощник</title>
+  <link rel="icon" href="cat.svg">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <img id="cat" src="cat.svg" alt="Серый котик-помощник">
+    <h1>Котик-помощник</h1>
+    <button id="close" type="button" aria-label="Закрыть">✕</button>
+  </header>
+  <main id="log" aria-live="polite"></main>
+  <div class="chips">
+    <button data-q="найди кошка">Найди про кошек</button>
+    <button data-q="расскажи шутку">Расскажи шутку</button>
+    <button data-q="что ты обо мне знаешь?">Что ты обо мне знаешь?</button>
+    <button data-q="что ты умеешь?">Что ты умеешь?</button>
+  </div>
+  <form id="form">
+    <input id="input" type="text" placeholder="Напиши котику…" aria-label="Сообщение" autocomplete="off">
+    <button type="submit">Отправить</button>
+  </form>
+  <script src="app.js"></script>
+</body>
+</html>

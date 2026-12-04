@@ -1,0 +1,24 @@
+{
+  "name": "cat-helper",
+  "version": "1.0.0",
+  "description": "Котик-помощник",
+  "author": "cat-helper",
+  "main": "main.js",
+  "scripts": { "start": "electron ." },
+  "dependencies": {
+    "@capacitor/android": "^6.2.0",
+    "@capacitor/cli": "^6.2.0",
+    "@capacitor/core": "^6.2.0"
+  },
+  "devDependencies": {
+    "electron": "^33.0.0",
+    "electron-builder": "^25.1.8"
+  },
+  "build": {
+    "appId": "com.catassistant.helper",
+    "productName": "Cat Helper",
+    "files": ["main.js", "index.html", "app.js", "style.css", "cat.svg"],
+    "win": { "target": "portable" },
+    "portable": { "artifactName": "Cat-Helper.exe" }
+  }
+}
