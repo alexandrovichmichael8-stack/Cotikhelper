@@ -1,10 +1,14 @@
 {
-  "name": "cat-helper",
-  "version": "1.0.0",
-  "description": "Котик-помощник",
-  "author": "cat-helper",
+  "name": "cotikhelper",
+  "version": "1.1.0",
+  "description": "Котик-помощник — милый виртуальный помощник для компьютера и Android",
+  "author": "cotikhelper contributors",
+  "license": "MIT",
   "main": "main.js",
-  "scripts": { "start": "electron ." },
+  "scripts": {
+    "start": "electron .",
+    "dist": "electron-builder --win portable --publish never"
+  },
   "dependencies": {
     "@capacitor/android": "^6.2.0",
     "@capacitor/cli": "^6.2.0",
@@ -15,10 +19,22 @@
     "electron-builder": "^25.1.8"
   },
   "build": {
-    "appId": "com.catassistant.helper",
-    "productName": "Cat Helper",
-    "files": ["main.js", "index.html", "app.js", "style.css", "cat.svg"],
-    "win": { "target": "portable" },
-    "portable": { "artifactName": "Cat-Helper.exe" }
+    "appId": "com.cotikhelper.app",
+    "productName": "Cotik Helper",
+    "asar": true,
+    "files": [
+      "main.js",
+      "index.html",
+      "app.js",
+      "style.css",
+      "cat.svg",
+      "manifest.webmanifest"
+    ],
+    "win": {
+      "target": [{ "target": "portable", "arch": ["x64"] }]
+    },
+    "portable": {
+      "artifactName": "Cat-Helper.exe"
+    }
   }
 }

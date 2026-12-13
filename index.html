@@ -3,30 +3,54 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <meta name="theme-color" content="#f7f7f8">
+  <meta name="theme-color" content="#101512">
+  <meta name="description" content="Котик-помощник — милый виртуальный помощник для компьютера и Android.">
   <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
   <title>Котик-помощник</title>
-  <link rel="icon" href="cat.svg">
+  <link rel="icon" href="cat.svg" type="image/svg+xml">
   <link rel="manifest" href="manifest.webmanifest">
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
-  <header>
-    <img id="cat" src="cat.svg" alt="Серый котик-помощник">
-    <h1>Котик-помощник</h1>
-    <button id="close" type="button" aria-label="Закрыть">✕</button>
+  <header class="topbar">
+    <div class="brand">
+      <span class="spark" aria-hidden="true">⚡</span>
+      <span>Котик-помощник</span>
+    </div>
+    <div class="actions">
+      <button id="sound" class="icon-btn" type="button" aria-label="Включить озвучивание" title="Озвучивание">🔇</button>
+      <button id="clear" class="icon-btn" type="button" aria-label="Очистить чат" title="Очистить чат">🧹</button>
+      <button id="close" class="icon-btn" type="button" aria-label="Закрыть">✕</button>
+    </div>
   </header>
-  <main id="log" aria-live="polite"></main>
-  <div class="chips">
-    <button data-q="найди кошка">Найди про кошек</button>
-    <button data-q="расскажи шутку">Расскажи шутку</button>
-    <button data-q="что ты обо мне знаешь?">Что ты обо мне знаешь?</button>
-    <button data-q="что ты умеешь?">Что ты умеешь?</button>
+
+  <section class="hero">
+    <div class="cat-wrap">
+      <img id="cat" src="cat.svg" alt="Чёрно-зелёный котик-энергетик">
+      <span class="status-dot" aria-hidden="true"></span>
+    </div>
+    <h1>Твой карманный ня-помощник</h1>
+    <p>Спроси что угодно. Котик ответит, поищет информацию и мило поддержит.</p>
+  </section>
+
+  <main id="log" aria-live="polite" aria-label="Чат с котиком"></main>
+
+  <div class="chips" aria-label="Быстрые вопросы">
+    <button type="button" data-q="привет">Поздороваться</button>
+    <button type="button" data-q="расскажи шутку">Шутка</button>
+    <button type="button" data-q="что ты обо мне знаешь?">Что ты помнишь?</button>
+    <button type="button" data-q="найди кошка">Про кошек</button>
+    <button type="button" data-q="что ты умеешь?">Помощь</button>
   </div>
-  <form id="form">
-    <input id="input" type="text" placeholder="Напиши котику…" aria-label="Сообщение" autocomplete="off">
-    <button type="submit">Отправить</button>
+
+  <form id="form" autocomplete="off">
+    <label class="sr-only" for="input">Сообщение котику</label>
+    <input id="input" type="text" placeholder="Напиши котику…" autocomplete="off" enterkeyhint="send">
+    <button type="submit" aria-label="Отправить">Ня →</button>
   </form>
+
+  <footer>Память хранится только на этом устройстве · <span id="net">онлайн</span></footer>
   <script src="app.js"></script>
 </body>
 </html>

@@ -1,5 +1,9 @@
 {
-  "appId": "com.catassistant.helper",
+  "appId": "com.cotikhelper.app",
   "appName": "Котик-помощник",
-  "webDir": "www"
+  "webDir": "www",
+  "bundledWebRuntime": false,
+  "android": {
+    "allowMixedContent": false
+  }
 }
